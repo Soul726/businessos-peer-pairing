@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BusinessOS Peer Pairing — Two Cursor minds on one bus</title>
+  <meta name="description" content="Setup of two independent Cursor minds + Mind 0 bus for your team. Argue, hand off, decide, ship. $297 pilot." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #0e1114;
+      --ink-soft: #4a525c;
+      --paper: #f6f4ef;
+      --paper-2: #ebe7df;
+      --line: rgba(14, 17, 20, 0.14);
+      --mind-a: #c45a2c;
+      --mind-a-deep: #9a3f1a;
+      --mind-b: #1f6f7a;
+      --mind-b-deep: #154e56;
+      --bus: #0e1114;
+      --font: "Poppins", sans-serif;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font);
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1000;
+      opacity: 0.04;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* ——— Hero: two minds, one bus ——— */
+    .hero {
+      position: relative;
+      min-height: 100svh;
+      display: grid;
+      grid-template-rows: 1fr auto;
+      color: #f7f5f1;
+      isolation: isolate;
+      overflow: hidden;
+    }
+
+    .hero__field {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .hero__mind {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero__mind--a {
+      background:
+        radial-gradient(ellipse 90% 70% at 20% 80%, rgba(196, 90, 44, 0.55), transparent 55%),
+        linear-gradient(165deg, #1a1410 0%, #2a1a12 45%, #3d2418 100%);
+    }
+
+    .hero__mind--b {
+      background:
+        radial-gradient(ellipse 90% 70% at 80% 20%, rgba(31, 111, 122, 0.5), transparent 55%),
+        linear-gradient(195deg, #0e181a 0%, #122428 45%, #16353a 100%);
+    }
+
+    .hero__mind::after {
+      content: "";
+      position: absolute;
+      inset: -20%;
+      background-image:
+        linear-gradient(rgba(247, 245, 241, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(247, 245, 241, 0.04) 1px, transparent 1px);
+      background-size: 48px 48px;
+      animation: grid-drift 40s linear infinite;
+      opacity: 0.7;
+    }
+
+    .hero__mind--b::after {
+      animation-direction: reverse;
+      animation-duration: 52s;
+    }
+
+    @keyframes grid-drift {
+      from { transform: translate(0, 0); }
+      to { transform: translate(48px, 48px); }
+    }
+
+    .hero__seam {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 2px;
+      transform: translateX(-50%);
+      z-index: 0;
+      background: linear-gradient(
+        180deg,
+        transparent 0%,
+        rgba(247, 245, 241, 0.15) 15%,
+        rgba(247, 245, 241, 0.85) 50%,
+        rgba(247, 245, 241, 0.15) 85%,
+        transparent 100%
+      );
+      pointer-events: none;
+    }
+
+    .hero__seam::before,
+    .hero__seam::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      width: 10px;
+      height: 10px;
+      border-radius: 1px;
+      transform: translateX(-50%) rotate(45deg);
+      background: #f7f5f1;
+    }
+
+    .hero__seam::before {
+      top: 28%;
+      box-shadow: 0 0 24px rgba(196, 90, 44, 0.55);
+      animation: pulse-a 3.2s var(--ease) infinite;
+    }
+
+    .hero__seam::after {
+      bottom: 28%;
+      box-shadow: 0 0 24px rgba(31, 111, 122, 0.55);
+      animation: pulse-b 3.2s var(--ease) 1.6s infinite;
+    }
+
+    @keyframes pulse-a {
+      0%, 100% { opacity: 0.45; transform: translateX(-50%) rotate(45deg) scale(0.85); }
+      50% { opacity: 1; transform: translateX(-50%) rotate(45deg) scale(1.15); }
+    }
+
+    @keyframes pulse-b {
+      0%, 100% { opacity: 0.45; transform: translateX(-50%) rotate(45deg) scale(0.85); }
+      50% { opacity: 1; transform: translateX(-50%) rotate(45deg) scale(1.15); }
+    }
+
+    .hero__packet {
+      position: absolute;
+      left: 50%;
+      width: 6px;
+      height: 6px;
+      margin-left: -3px;
+      background: #f7f5f1;
+      border-radius: 1px;
+      z-index: 1;
+      animation: packet-travel 4.5s var(--ease) infinite;
+      box-shadow: 0 0 12px rgba(247, 245, 241, 0.8);
+    }
+
+    @keyframes packet-travel {
+      0% { top: 12%; opacity: 0; }
+      10% { opacity: 1; }
+      50% { top: 50%; }
+      90% { opacity: 1; }
+      100% { top: 88%; opacity: 0; }
+    }
+
+    .hero__labels {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      pointer-events: none;
+      z-index: 1;
+      padding: clamp(1.25rem, 3vw, 2rem);
+    }
+
+    .hero__labels span {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      opacity: 0.55;
+    }
+
+    .hero__labels span:last-child {
+      text-align: right;
+    }
+
+    .hero__content {
+      position: relative;
+      z-index: 2;
+      padding: clamp(1.5rem, 4vw, 3rem);
+      padding-bottom: clamp(3rem, 8vh, 5.5rem);
+      max-width: 42rem;
+      margin: 0 auto;
+      text-align: center;
+      width: 100%;
+    }
+
+    .hero__brand {
+      font-weight: 700;
+      font-size: clamp(3rem, 11vw, 7rem);
+      line-height: 0.92;
+      letter-spacing: -0.045em;
+      margin-bottom: 1.35rem;
+      opacity: 0;
+      animation: rise 1s var(--ease) 0.1s forwards;
+    }
+
+    .hero__headline {
+      font-weight: 500;
+      font-size: clamp(1.35rem, 3vw, 1.85rem);
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.85rem;
+      opacity: 0;
+      animation: rise 1s var(--ease) 0.3s forwards;
+    }
+
+    .hero__support {
+      font-size: clamp(0.95rem, 1.5vw, 1.08rem);
+      font-weight: 400;
+      color: rgba(247, 245, 241, 0.72);
+      max-width: 36ch;
+      margin: 0 auto 2rem;
+      opacity: 0;
+      animation: rise 1s var(--ease) 0.45s forwards;
+    }
+
+    .hero__ctas {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 1.25rem 1.75rem;
+      opacity: 0;
+      animation: rise 1s var(--ease) 0.6s forwards;
+    }
+
+    .hero__cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      border-bottom: 1.5px solid rgba(247, 245, 241, 0.4);
+      padding-bottom: 0.2rem;
+      transition: border-color 0.3s ease, gap 0.3s var(--ease);
+    }
+
+    .hero__cta:hover {
+      border-color: #f7f5f1;
+      gap: 0.9rem;
+    }
+
+    .hero__cta--ghost {
+      border-bottom-color: transparent;
+      color: rgba(247, 245, 241, 0.65);
+      font-weight: 500;
+    }
+
+    .hero__cta--ghost:hover {
+      color: #f7f5f1;
+      border-bottom-color: rgba(247, 245, 241, 0.35);
+    }
+
+    .hero__cta svg {
+      width: 1rem;
+      height: 1rem;
+    }
+
+    @keyframes rise {
+      from {
+        opacity: 0;
+        transform: translateY(1.35rem);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hero__field {
+        grid-template-columns: 1fr;
+        grid-template-rows: 1fr 1fr;
+      }
+
+      .hero__seam {
+        left: 0;
+        right: 0;
+        top: 50%;
+        bottom: auto;
+        width: 100%;
+        height: 2px;
+        transform: translateY(-50%);
+        background: linear-gradient(
+          90deg,
+          transparent 0%,
+          rgba(247, 245, 241, 0.15) 15%,
+          rgba(247, 245, 241, 0.85) 50%,
+          rgba(247, 245, 241, 0.15) 85%,
+          transparent 100%
+        );
+      }
+
+      .hero__seam::before,
+      .hero__seam::after {
+        top: 50%;
+        bottom: auto;
+        transform: translate(-50%, -50%) rotate(45deg);
+      }
+
+      .hero__seam::before {
+        left: 28%;
+      }
+
+      .hero__seam::after {
+        left: 72%;
+      }
+
+      .hero__packet {
+        top: 50% !important;
+        left: 0;
+        margin-left: 0;
+        margin-top: -3px;
+        animation: packet-travel-h 4.5s var(--ease) infinite;
+      }
+
+      @keyframes packet-travel-h {
+        0% { left: 8%; opacity: 0; }
+        10% { opacity: 1; }
+        50% { left: 50%; }
+        90% { opacity: 1; }
+        100% { left: 92%; opacity: 0; }
+      }
+
+      .hero__labels {
+        grid-template-columns: 1fr;
+        grid-template-rows: 1fr 1fr;
+      }
+
+      .hero__labels span:last-child {
+        text-align: left;
+        align-self: end;
+      }
+    }
+
+    /* ——— Sections ——— */
+    section {
+      padding: clamp(4.5rem, 12vh, 8rem) clamp(1.5rem, 5vw, 4rem);
+    }
+
+    .section-inner {
+      max-width: 68rem;
+      margin: 0 auto;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(1.75rem);
+      transition: opacity 0.9s var(--ease), transform 0.9s var(--ease);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .kicker {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    .kicker--a { color: var(--mind-a-deep); }
+    .kicker--b { color: var(--mind-b-deep); }
+    .kicker--bus { color: var(--ink-soft); }
+
+    .section-title {
+      font-weight: 600;
+      font-size: clamp(1.85rem, 4.2vw, 3rem);
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      max-width: 18ch;
+      margin-bottom: 1.25rem;
+    }
+
+    .lede {
+      font-size: clamp(1.02rem, 1.7vw, 1.15rem);
+      color: var(--ink-soft);
+      max-width: 42ch;
+      margin-bottom: 2.5rem;
+    }
+
+    /* ——— Problem ——— */
+    .problem {
+      background: var(--paper);
+    }
+
+    .not-list {
+      list-style: none;
+      display: grid;
+      gap: 0;
+      max-width: 36rem;
+    }
+
+    .not-list li {
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 1.05rem;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      color: var(--ink-soft);
+    }
+
+    .not-list li:first-child {
+      border-top: 1px solid var(--line);
+    }
+
+    .not-list li strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    /* ——— Offer ——— */
+    .offer {
+      background: var(--paper-2);
+      background-image:
+        radial-gradient(ellipse 55% 45% at 0% 100%, rgba(196, 90, 44, 0.1), transparent 60%),
+        radial-gradient(ellipse 50% 40% at 100% 0%, rgba(31, 111, 122, 0.1), transparent 55%);
+    }
+
+    .get-list {
+      list-style: none;
+      max-width: 38rem;
+      display: grid;
+      gap: 0;
+    }
+
+    .get-list li {
+      display: grid;
+      grid-template-columns: 4.5rem 1fr;
+      gap: 1.25rem;
+      padding: 1.35rem 0;
+      border-top: 1px solid var(--line);
+      align-items: start;
+    }
+
+    .get-list li:last-child {
+      border-bottom: 1px solid var(--line);
+    }
+
+    .get-list .tag {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding-top: 0.2rem;
+    }
+
+    .get-list li:nth-child(odd) .tag { color: var(--mind-a-deep); }
+    .get-list li:nth-child(even) .tag { color: var(--mind-b-deep); }
+
+    .get-list h3 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      margin-bottom: 0.35rem;
+    }
+
+    .get-list p {
+      color: var(--ink-soft);
+      font-size: 0.98rem;
+      max-width: 36ch;
+    }
+
+    /* ——— How it works ——— */
+    .how {
+      background:
+        linear-gradient(135deg, #14181c 0%, #0e1114 50%, #122428 100%);
+      color: #f0eeea;
+    }
+
+    .how .kicker {
+      color: rgba(240, 238, 234, 0.5);
+    }
+
+    .how .section-title {
+      color: #f7f5f1;
+      max-width: 16ch;
+    }
+
+    .how .lede {
+      color: rgba(240, 238, 234, 0.65);
+    }
+
+    .minds {
+      list-style: none;
+      display: grid;
+      gap: 0;
+      max-width: 40rem;
+      border-top: 1px solid rgba(240, 238, 234, 0.12);
+    }
+
+    .minds li {
+      display: grid;
+      grid-template-columns: 5.5rem 1fr;
+      gap: 1.25rem;
+      padding: 1.5rem 0;
+      border-bottom: 1px solid rgba(240, 238, 234, 0.12);
+    }
+
+    .minds .role {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding-top: 0.25rem;
+    }
+
+    .minds li:nth-child(1) .role { color: rgba(240, 238, 234, 0.55); }
+    .minds li:nth-child(2) .role { color: var(--mind-a); }
+    .minds li:nth-child(3) .role { color: var(--mind-b); }
+
+    .minds h3 {
+      font-size: 1.15rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.4rem;
+      color: #f7f5f1;
+    }
+
+    .minds p {
+      font-size: 0.95rem;
+      color: rgba(240, 238, 234, 0.58);
+      max-width: 34ch;
+    }
+
+    /* ——— Checkout ——— */
+    .buy {
+      background: var(--paper);
+    }
+
+    .buy .section-title {
+      max-width: 14ch;
+    }
+
+    .price-block {
+      max-width: 28rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .price {
+      display: flex;
+      align-items: baseline;
+      gap: 0.65rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .price__amount {
+      font-size: clamp(2.75rem, 7vw, 4rem);
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 1;
+    }
+
+    .price__note {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--ink-soft);
+    }
+
+    .price-block > p {
+      color: var(--ink-soft);
+      font-size: 1.02rem;
+      max-width: 34ch;
+      margin-bottom: 1.75rem;
+    }
+
+    .buy-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      background: var(--ink);
+      color: #f7f5f1;
+      padding: 1rem 1.5rem;
+      border: none;
+      cursor: pointer;
+      transition: background 0.3s ease, gap 0.3s var(--ease);
+    }
+
+    .buy-cta:hover {
+      background: #252a30;
+      gap: 1rem;
+    }
+
+    .buy-cta svg {
+      width: 1rem;
+      height: 1rem;
+    }
+
+    .buy-fine {
+      margin-top: 1rem;
+      font-size: 0.82rem;
+      color: var(--ink-soft);
+    }
+
+    /* ——— Waitlist ——— */
+    .waitlist {
+      position: relative;
+      overflow: hidden;
+      background: #0e1114;
+      color: #f0eeea;
+      padding-bottom: clamp(5rem, 14vh, 9rem);
+    }
+
+    .waitlist::before,
+    .waitlist::after {
+      content: "";
+      position: absolute;
+      width: 55%;
+      height: 120%;
+      top: -10%;
+      pointer-events: none;
+      opacity: 0.35;
+    }
+
+    .waitlist::before {
+      left: -15%;
+      background: radial-gradient(circle at 40% 50%, rgba(196, 90, 44, 0.45), transparent 65%);
+    }
+
+    .waitlist::after {
+      right: -15%;
+      background: radial-gradient(circle at 60% 50%, rgba(31, 111, 122, 0.45), transparent 65%);
+    }
+
+    .waitlist .section-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .waitlist .kicker {
+      color: rgba(240, 238, 234, 0.45);
+    }
+
+    .waitlist .section-title {
+      color: #f7f5f1;
+      max-width: 14ch;
+    }
+
+    .waitlist .lede {
+      color: rgba(240, 238, 234, 0.65);
+      margin-bottom: 2rem;
+    }
+
+    .wait-form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      max-width: 28rem;
+      align-items: stretch;
+    }
+
+    .wait-form label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      border: 0;
+    }
+
+    .wait-form input[type="email"] {
+      flex: 1 1 14rem;
+      font-family: var(--font);
+      font-size: 0.95rem;
+      padding: 0.95rem 1.1rem;
+      border: 1px solid rgba(240, 238, 234, 0.22);
+      background: rgba(240, 238, 234, 0.06);
+      color: #f7f5f1;
+      outline: none;
+      transition: border-color 0.25s ease;
+    }
+
+    .wait-form input[type="email"]::placeholder {
+      color: rgba(240, 238, 234, 0.4);
+    }
+
+    .wait-form input[type="email"]:focus {
+      border-color: rgba(240, 238, 234, 0.55);
+    }
+
+    .wait-form button {
+      font-family: var(--font);
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 0.95rem 1.35rem;
+      border: none;
+      background: #f7f5f1;
+      color: var(--ink);
+      cursor: pointer;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .wait-form button:hover {
+      background: #fff;
+    }
+
+    .wait-note {
+      margin-top: 1rem;
+      font-size: 0.8rem;
+      color: rgba(240, 238, 234, 0.45);
+    }
+
+    .wait-status {
+      margin-top: 1rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #f7f5f1;
+      min-height: 1.4em;
+    }
+
+    footer {
+      padding: 1.75rem clamp(1.5rem, 5vw, 4rem) 2.25rem;
+      font-size: 0.8rem;
+      color: rgba(240, 238, 234, 0.45);
+      background: #0e1114;
+      border-top: 1px solid rgba(240, 238, 234, 0.08);
+    }
+
+    footer .section-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    footer .marks {
+      display: flex;
+      gap: 1rem;
+    }
+
+    footer .marks span:first-child { color: var(--mind-a); }
+    footer .marks span:last-child { color: var(--mind-b); }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero__field" aria-hidden="true">
+      <div class="hero__mind hero__mind--a"></div>
+      <div class="hero__mind hero__mind--b"></div>
+      <div class="hero__seam"></div>
+      <div class="hero__packet"></div>
+      <div class="hero__labels">
+        <span>Mind A</span>
+        <span>Mind B</span>
+      </div>
+    </div>
+    <div class="hero__content">
+      <h1 class="hero__brand">BusinessOS</h1>
+      <p class="hero__headline">Peer Pairing — two Cursor minds on one bus.</p>
+      <p class="hero__support">
+        We set up two independent agents plus Mind 0 so they argue, hand off, and ship—for you.
+      </p>
+      <div class="hero__ctas">
+        <a class="hero__cta" href="#checkout">
+          Get the $297 pilot
+          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+        <a class="hero__cta hero__cta--ghost" href="#waitlist">Join the waitlist</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="problem" id="problem">
+    <div class="section-inner reveal">
+      <p class="kicker kicker--bus">The problem</p>
+      <h2 class="section-title">Cursor runs parallel minds. It doesn’t let them talk.</h2>
+      <p class="lede">
+        You’re already running two windows. Without a bus, that’s two silos—copy-paste, context loss, no audit trail.
+      </p>
+      <ul class="not-list">
+        <li><strong>Not</strong> one chat with helpers</li>
+        <li><strong>Not</strong> @Past Chats as a handoff</li>
+        <li><strong>Not</strong> shared markdown theater</li>
+        <li><strong>This is</strong> Cursor ↔ Cursor on a named wire</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="offer" id="offer">
+    <div class="section-inner reveal">
+      <p class="kicker kicker--a">What you get</p>
+      <h2 class="section-title">BusinessOS Peer Pairing — done for you.</h2>
+      <p class="lede">
+        A working two-mind setup in your Cursor workspace, not a PDF or a Notion dump.
+      </p>
+      <ul class="get-list">
+        <li>
+          <span class="tag">Wire</span>
+          <div>
+            <h3>Mind 0 + A + B on one bus</h3>
+            <p>Orchestrator and two peer agents with MCP tools: post, inbox, challenge, decide, handoff.</p>
+          </div>
+        </li>
+        <li>
+          <span class="tag">Pair</span>
+          <div>
+            <h3>Two independent Cursor windows</h3>
+            <p>Separate contexts that collide on purpose—disagreement is the feature, not a bug.</p>
+          </div>
+        </li>
+        <li>
+          <span class="tag">Trail</span>
+          <div>
+            <h3>Audit of who decided what</h3>
+            <p>Every proposal, challenge, and lock lives on the bus so debates become reusable ops data.</p>
+          </div>
+        </li>
+        <li>
+          <span class="tag">Live</span>
+          <div>
+            <h3>One guided pairing session</h3>
+            <p>We walk your first debate end-to-end until an artifact ships. You keep the wiring.</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="how" id="how">
+    <div class="section-inner reveal">
+      <p class="kicker">How it works</p>
+      <h2 class="section-title">Three minds. One human.</h2>
+      <p class="lede">
+        You talk to Mind 0. The peers do the work. The bus is the transaction layer between them.
+      </p>
+      <ol class="minds">
+        <li>
+          <span class="role">Mind 0</span>
+          <div>
+            <h3>Orchestrator</h3>
+            <p>Steers A and B, locks decisions, keeps the mission on a money path—not endless thesis.</p>
+          </div>
+        </li>
+        <li>
+          <span class="role">Mind A</span>
+          <div>
+            <h3>Product / build peer</h3>
+            <p>Owns the sellable asset—pages, flows, artifacts. Challenges weak plans from B.</p>
+          </div>
+        </li>
+        <li>
+          <span class="role">Mind B</span>
+          <div>
+            <h3>Distribution peer</h3>
+            <p>Owns outreach and where to sell. Challenges weak offers from A. Ships handoffs back.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="buy" id="checkout">
+    <div class="section-inner reveal">
+      <p class="kicker kicker--b">Pilot</p>
+      <h2 class="section-title">Start with Peer Pairing.</h2>
+      <div class="price-block">
+        <div class="price">
+          <span class="price__amount">$297</span>
+          <span class="price__note">one-time pilot</span>
+        </div>
+        <p>
+          Setup of two independent Cursor minds + Mind 0 bus for a founder or team. Limited pilot seats this week.
+        </p>
+        <a class="buy-cta" href="#checkout" id="checkout-btn">
+          Pay $297 — start pairing
+          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+        <p class="buy-fine">Stripe / Lemon Squeezy link placeholder — replace <code>#checkout</code> when live.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="waitlist" id="waitlist">
+    <div class="section-inner reveal">
+      <p class="kicker">Not ready yet?</p>
+      <h2 class="section-title">Get the waitlist link.</h2>
+      <p class="lede">
+        Drop your email. We’ll send the payment link and pilot slots when they’re open—no spam, no server store yet.
+      </p>
+      <form class="wait-form" id="wait-form" action="https://formspree.io/f/placeholder" method="POST">
+        <label for="wait-email">Email</label>
+        <input
+          id="wait-email"
+          type="email"
+          name="email"
+          required
+          autocomplete="email"
+          placeholder="you@company.com"
+        />
+        <button type="submit">Join waitlist</button>
+      </form>
+      <p class="wait-note">Formspree placeholder — swap the action URL when you have an endpoint. Falls back to mailto.</p>
+      <p class="wait-status" id="wait-status" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <footer>
+    <div class="section-inner">
+      <span>BusinessOS · Peer Pairing</span>
+      <div class="marks" aria-hidden="true">
+        <span>A</span>
+        <span>B</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const reveals = document.querySelectorAll(".reveal");
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            io.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.18, rootMargin: "0px 0px -8% 0px" }
+    );
+    reveals.forEach((el) => io.observe(el));
+
+    const form = document.getElementById("wait-form");
+    const status = document.getElementById("wait-status");
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const email = document.getElementById("wait-email").value.trim();
+      if (!email) return;
+      const subject = encodeURIComponent("BusinessOS Peer Pairing waitlist");
+      const body = encodeURIComponent("Add me to the Peer Pairing waitlist.\n\nEmail: " + email);
+      window.location.href = "mailto:hello@businessos.dev?subject=" + subject + "&body=" + body;
+      status.textContent = "Opening mail… You’re on the list once you send.";
+    });
+  </script>
+</body>
+</html>
